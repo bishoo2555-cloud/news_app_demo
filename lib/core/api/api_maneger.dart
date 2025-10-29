@@ -23,10 +23,12 @@ class ApiManager {
   /*
 https://newsapi.org/v2/everything?q=bitcoin&apiKey=02bc065cde4f4b538b5f880f0c81967d
  */
-  static Future<ArticalesResponse> getArticalesbynewsId(String id) async {
+  static Future<ArticalesResponse> getArticalesbynewsId(String id , {int page = 1}) async {
     Uri url = Uri.https(Endpoint.artcServerName, Endpoint.artcApiName, {
       Endpoint.keyName: Endpoint.apiKey,
       'sources': id,
+      'page': '$page',
+
     });
     try {
       var response = await http.get(url);
