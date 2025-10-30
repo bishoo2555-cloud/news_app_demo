@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:news_app/core/api/dio_api_manager.dart';
 
-import '../../core/api/api_maneger.dart';
 import '../models/cat_select/model/cat_model.dart';
 
 
@@ -14,7 +14,7 @@ class TryAgain extends StatelessWidget {
   Widget build(BuildContext context) {
     return
       ElevatedButton(onPressed: () {
-        ApiManager.getSources(catId: catModel.id);
+        DioApiManager().getSources(catId: catModel.id);
       }, child:Text('Try Again'));
   }
 }

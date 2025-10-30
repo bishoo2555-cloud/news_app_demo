@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:news_app/core/api/dio_api_manager.dart';
 import 'package:news_app/utils/app_color.dart';
 import 'package:news_app/utils/app_style.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/api/api_maneger.dart';
 import '../../core/provider/theme/theme_provider.dart';
 import '../drawer/drawer.dart';
 import '../models/articalesResponse.dart';
@@ -116,7 +116,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
   Future<void> searchArticles(String query) async {
     try {
-      var response = await ApiManager.getArticlesBySearch(query);
+      var response = await DioApiManager().getItemBySearch(query);
       setState(() {
         HomeScreen.searchResult = response;
       });

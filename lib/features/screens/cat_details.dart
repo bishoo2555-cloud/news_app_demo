@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:news_app/features/widgets/source_tab_bar.dart';
 
-import '../../core/api/api_maneger.dart';
+import '../../core/api/dio_api_manager.dart';
 import '../models/cat_select/model/cat_model.dart';
 
 class CategoryDetails extends StatelessWidget{
@@ -12,7 +12,7 @@ class CategoryDetails extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     // TODO: implement build
-    return FutureBuilder(future: ApiManager.getSources(catId: catModel.id), builder: (context, snapshot) {
+    return FutureBuilder(future: DioApiManager().getSources(catId: catModel.id), builder: (context, snapshot) {
       if(snapshot.connectionState == ConnectionState.waiting){
         return Center(
           child: CircularProgressIndicator(color: Theme.of(context).focusColor,),
@@ -23,7 +23,7 @@ class CategoryDetails extends StatelessWidget{
           children: [
             Text('SomeThing went wrong'),
             ElevatedButton(onPressed: () {
-              ApiManager.getSources(catId:catModel.id );
+              DioApiManager().getSources(catId:catModel.id );
             }, child: Text('Try again'))
           ],
         );
@@ -33,7 +33,7 @@ class CategoryDetails extends StatelessWidget{
           children: [
             Text(snapshot.data!.message!),
             ElevatedButton(onPressed: () {
-              ApiManager.getSources(catId: catModel.id);
+              DioApiManager().getSources(catId: catModel.id);
             }, child: Text('Try again'))
           ],
         );

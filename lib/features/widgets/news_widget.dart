@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:news_app/core/api/dio_api_manager.dart';
 import 'package:news_app/features/widgets/news_item.dart';
-import '../../core/api/api_maneger.dart';
 import '../models/SourceResponce.dart';
 import '../models/articalesResponse.dart';
 
@@ -47,7 +47,8 @@ class _NewsWidgetState extends State<NewsWidget> {
     });
 
     try {
-      final response = await ApiManager.getArticalesbynewsId(
+      final response = await DioApiManager().getNews(
+        newsId:
         widget.source.id ?? '',
       );
 
