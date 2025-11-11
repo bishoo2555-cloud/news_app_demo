@@ -49,7 +49,7 @@ CatItem({super.key,
                 Text('Veiw All' ,style: Theme.of(context).textTheme.bodyLarge, ) ,
                 Container(
                   height: height*.2,
-                  width: width*.11,
+                  width: 31,
                   decoration: BoxDecoration(
                     color: Theme.of(context).primaryColor,
                     shape: BoxShape.circle
