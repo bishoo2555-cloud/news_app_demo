@@ -29,7 +29,6 @@ class _SourceTabBarState extends State<SourceTabBar> {
           TabBar(
             onTap: (index) {
               selectedindex = index;
-              setState(() {});
             },
             tabAlignment: TabAlignment.start,
             indicatorColor: Theme.of(context).focusColor,

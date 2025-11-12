@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/utils/app_routes.dart';
 import 'package:news_app/utils/app_theme.dart';
 import 'package:provider/provider.dart';
 
 import 'core/provider/theme/theme_provider.dart';
+import 'features/screens/cubit/observing_bloc/observing_bloc.dart';
 import 'features/screens/home_screen.dart';
 
 void main() {
+  Bloc.observer = MyBlocObserver();
   runApp(
     ChangeNotifierProvider(
       create: (_) => ThemeProvider(),
